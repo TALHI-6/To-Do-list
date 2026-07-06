@@ -23,9 +23,7 @@ addBtn.addEventListener("click",() => {
     taskInput.value = "";
 
         saveData();
-
     }
-
 });
    
     TaskList.addEventListener("click", (e) => {
@@ -44,8 +42,10 @@ addBtn.addEventListener("click",() => {
 
                 if(e.target.checked === true){
                     label.classList.add("line-through","accent-green-500");
+                    e.target.setAttribute("checked", "checked");
                 }else{
                     label.classList.remove("line-through","accent-green-500");
+                    e.target.removeAttribute("checked");
                 }
                 saveData();
             }
@@ -57,7 +57,6 @@ addBtn.addEventListener("click",() => {
         function showData(){
             if(localStorage.getItem("myTasks")){
                 TaskList.innerHTML = localStorage.getItem("myTasks");
-            }
-
+            } 
         }
             showData();
